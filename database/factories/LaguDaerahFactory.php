@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LaguDaerah>
+ */
+class LaguDaerahFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'judul' => fake()->sentence(),
+            'lagu' => fake()->text(),
+            'daerah' => fake()->state(),
+            'penulis' => fake()->name(),
+            'tahun' => fake()->year(),
+        ];
+    }
+}
