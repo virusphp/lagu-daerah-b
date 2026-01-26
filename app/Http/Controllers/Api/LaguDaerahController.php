@@ -10,11 +10,11 @@ class LaguDaerahController extends Controller
 {
     public function index()
     {
-        $lagu_daerahs = LaguDaerah::all();
+        $lagu_daerahs = LaguDaerah::paginate(10);
         return response()->json([
             'status' => 'success',
             'data' => $lagu_daerahs,
-        ]);
+        ], 200);
     }
 
     //create with validation
@@ -30,7 +30,7 @@ class LaguDaerahController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $lagu_daerah,
-        ]);
+        ], 201);
     }
 
     public function show($id)
@@ -39,7 +39,7 @@ class LaguDaerahController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $lagu_daerah,
-        ]);
+        ], 200);
     }
 
     public function update(Request $request, $id)
@@ -55,7 +55,7 @@ class LaguDaerahController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $lagu_daerah,
-        ]);
+        ], 200);
     }
 
     public function destroy($id)
@@ -65,6 +65,6 @@ class LaguDaerahController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $lagu_daerah,
-        ]);
+        ], 204);
     }
 }
